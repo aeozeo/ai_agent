@@ -9,8 +9,8 @@
 | 항목 | 수 |
 |---|---|
 | 기능 | 85 |
-| 테스트 사례 | 0 |
-| 테스트가 있는 기능 | 0 |
+| 테스트 사례 | 130 |
+| 테스트가 있는 기능 | 18 |
 | 프로젝트 소스가 있는 기능 | 70 |
 | 프레임워크가 제공하는 기능(프로젝트 소스 없음) | 15 |
 | 기능에 걸린 소스 파일 | 145 |
@@ -21,40 +21,40 @@
 
 | 기능 | 이름 | 범위 | 직접 소스 | 간접 | 테스트 |
 |---|---|---|---|---|---|
-| F-NAV-001 | 위 메뉴 항목 | 필수 | `base/templatetags/navigation_tags.py::top_menu`, `base/templatetags/navigation_tags.py::get_site_root`, `templates/tags/top_menu.html`, `templates/includes/header.html` | 4 | 0 |
-| F-NAV-002 | 전 화면 도달 | 필수 | `templates/base.html`, `templates/includes/header.html`, `templates/tags/top_menu.html`, `base/templatetags/navigation_tags.py::top_menu` | 17 | 0 |
-| F-NAV-003 | 좁은 화면 ☰ 단추 | 필수 | `templates/includes/header.html`, `static/js/bootstrap.min.js`, `static/js/jquery-1.12.4.min.js`, `static/css/bootstrap.min.css`, `static/css/main.css` | 6 | 0 |
+| F-NAV-001 | 위 메뉴 항목 | 필수 | `base/templatetags/navigation_tags.py::top_menu`, `base/templatetags/navigation_tags.py::get_site_root`, `templates/tags/top_menu.html`, `templates/includes/header.html` | 4 | 8 |
+| F-NAV-002 | 전 화면 도달 | 필수 | `templates/base.html`, `templates/includes/header.html`, `templates/tags/top_menu.html`, `base/templatetags/navigation_tags.py::top_menu` | 17 | 15 |
+| F-NAV-003 | 좁은 화면 ☰ 단추 | 필수 | `templates/includes/header.html`, `static/js/bootstrap.min.js`, `static/js/jquery-1.12.4.min.js`, `static/css/bootstrap.min.css`, `static/css/main.css` | 6 | 1 |
 | F-NAV-004 | 현재 구역 표시 | 밖 | `base/templatetags/navigation_tags.py::top_menu`, `templates/tags/top_menu.html` | 4 | 0 |
 | F-NAV-005 | 하위 메뉴 | 밖 | `base/templatetags/navigation_tags.py::top_menu_children`, `base/templatetags/navigation_tags.py::has_menu_children`, `templates/tags/top_menu_children.html`, `templates/tags/top_menu.html`, `static/js/bootstrap.min.js` | 3 | 0 |
 | F-NAV-006 | 빵부스러기 | 밖 | `base/templatetags/navigation_tags.py::breadcrumbs`, `templates/tags/breadcrumbs.html`, `templates/base.html` | 18 | 0 |
 | F-NAV-007 | 바닥글 | 밖 | `base/templatetags/navigation_tags.py::get_footer_text`, `templates/base/include/footer_text.html`, `templates/includes/footer.html`, `base/models.py::FooterText` | 3 | 0 |
-| F-BLOG-001 | 글 목록과 순서 | 필수 | `blog/models.py::BlogIndexPage`, `blog/models.py::BlogPage`, `templates/blog/blog_index_page.html` | 30 | 0 |
-| F-BLOG-002 | 태그 목록 | 필수 | `blog/models.py::BlogIndexPage`, `blog/models.py::BlogPageTag`, `templates/blog/blog_index_page.html` | 30 | 0 |
-| F-BLOG-003 | 태그별 글 | 필수 | `blog/models.py::BlogIndexPage`, `blog/models.py::BlogPageTag`, `templates/blog/blog_index_page.html` | 30 | 0 |
+| F-BLOG-001 | 글 목록과 순서 | 필수 | `blog/models.py::BlogIndexPage`, `blog/models.py::BlogPage`, `templates/blog/blog_index_page.html` | 30 | 10 |
+| F-BLOG-002 | 태그 목록 | 필수 | `blog/models.py::BlogIndexPage`, `blog/models.py::BlogPageTag`, `templates/blog/blog_index_page.html` | 30 | 2 |
+| F-BLOG-003 | 태그별 글 | 필수 | `blog/models.py::BlogIndexPage`, `blog/models.py::BlogPageTag`, `templates/blog/blog_index_page.html` | 30 | 11 |
 | F-BLOG-004 | 태그 경로 예외 처리 | 인접 | `blog/models.py::BlogIndexPage`, `templates/includes/messages.html` | 30 | 0 |
 | F-BLOG-005 | 글 상세 | 인접 | `blog/models.py::BlogPage`, `blog/models.py::BlogPeopleRelationship`, `blog/models.py::BlogPageTag`, `base/models.py::People`, `templates/blog/blog_page.html` | 29 | 0 |
-| F-BREAD-001 | 빵 목록(원산지 · 종류) | 필수 | `breads/models.py::BreadsIndexPage`, `breads/models.py::BreadPage`, `breads/models.py::Country`, `breads/models.py::BreadType`, `templates/breads/breads_index_page.html` | 29 | 0 |
-| F-BREAD-002 | 빵 상세(원산지 · 종류 · 재료) | 필수 | `breads/models.py::BreadPage`, `breads/models.py::Country`, `breads/models.py::BreadType`, `breads/models.py::BreadIngredient`, `templates/breads/bread_page.html` | 29 | 0 |
+| F-BREAD-001 | 빵 목록(원산지 · 종류) | 필수 | `breads/models.py::BreadsIndexPage`, `breads/models.py::BreadPage`, `breads/models.py::Country`, `breads/models.py::BreadType`, `templates/breads/breads_index_page.html` | 29 | 7 |
+| F-BREAD-002 | 빵 상세(원산지 · 종류 · 재료) | 필수 | `breads/models.py::BreadPage`, `breads/models.py::Country`, `breads/models.py::BreadType`, `breads/models.py::BreadIngredient`, `templates/breads/bread_page.html` | 29 | 14 |
 | F-BREAD-003 | 빵 목록 페이지 나눔 | 인접 | `breads/models.py::BreadsIndexPage`, `templates/includes/pagination.html`, `templates/breads/breads_index_page.html` | 28 | 0 |
 | F-LOC-001 | 매장 목록 | 인접 | `locations/models.py::LocationsIndexPage`, `locations/models.py::LocationPage`, `templates/locations/locations_index_page.html` | 29 | 0 |
-| F-LOC-002 | 영업시간 표 | 필수 | `locations/models.py::OperatingHours`, `locations/models.py::LocationOperatingHours`, `locations/models.py::LocationPage`, `locations/choices.py`, `templates/locations/location_page.html` | 28 | 0 |
-| F-LOC-003 | 영업 상태 문구 | 필수 | `locations/models.py::LocationPage`, `locations/models.py::OperatingHours`, `locations/choices.py`, `templates/locations/location_page.html` | 28 | 0 |
+| F-LOC-002 | 영업시간 표 | 필수 | `locations/models.py::OperatingHours`, `locations/models.py::LocationOperatingHours`, `locations/models.py::LocationPage`, `locations/choices.py`, `templates/locations/location_page.html` | 28 | 7 |
+| F-LOC-003 | 영업 상태 문구 | 필수 | `locations/models.py::LocationPage`, `locations/models.py::OperatingHours`, `locations/choices.py`, `templates/locations/location_page.html` | 28 | 9 |
 | F-LOC-004 | 주소와 지도 | 인접 | `locations/models.py::LocationPage`, `templates/locations/location_page.html` | 29 | 0 |
 | F-LOC-005 | 위경도 입력 규칙 | 밖 | `locations/models.py::LocationPage` | 30 | 0 |
 | F-SEARCH-001 | 헤더 검색창 | 인접 | `templates/includes/header.html` | 6 | 0 |
-| F-SEARCH-002 | 검색 결과 | 필수 | `search/views.py::search`, `templates/search/search_results.html` | 40 | 0 |
-| F-SEARCH-003 | 검색 범위 | 필수 | `search/views.py::search`, `blog/models.py::BlogPage`, `breads/models.py::BreadPage`, `locations/models.py::LocationPage` | 38 | 0 |
+| F-SEARCH-002 | 검색 결과 | 필수 | `search/views.py::search`, `templates/search/search_results.html` | 40 | 10 |
+| F-SEARCH-003 | 검색 범위 | 필수 | `search/views.py::search`, `blog/models.py::BlogPage`, `breads/models.py::BreadPage`, `locations/models.py::LocationPage` | 38 | 8 |
 | F-SEARCH-004 | 빈 검색 · 무결과 | 인접 | `search/views.py::search`, `templates/search/search_results.html` | 40 | 0 |
 | F-SEARCH-005 | 검색어 이스케이프와 이상 입력 | 인접 | `search/views.py::search`, `templates/search/search_results.html` | 40 | 0 |
 | F-SEARCH-006 | 결과 쪽 나눔 | 인접 | `search/views.py::search`, `templates/search/search_results.html` | 40 | 0 |
 | F-SEARCH-007 | 검색어 기록 | 밖 | `search/views.py::search` | 41 | 0 |
-| F-FORM-001 | 문의 화면 | 필수 | `base/models.py::FormPage`, `base/models.py::FormField`, `templates/base/form_page.html` | 28 | 0 |
-| F-FORM-002 | 문의 제출 → 감사 화면 | 필수 | `base/models.py::FormPage`, `base/models.py::FormField`, `templates/base/form_page.html`, `templates/base/form_page_landing.html` | 27 | 0 |
+| F-FORM-001 | 문의 화면 | 필수 | `base/models.py::FormPage`, `base/models.py::FormField`, `templates/base/form_page.html` | 28 | 2 |
+| F-FORM-002 | 문의 제출 → 감사 화면 | 필수 | `base/models.py::FormPage`, `base/models.py::FormField`, `templates/base/form_page.html`, `templates/base/form_page_landing.html` | 27 | 5 |
 | F-FORM-003 | 입력 검증 | 인접 | `base/models.py::FormPage`, `base/models.py::FormField`, `templates/base/form_page.html` | 28 | 0 |
 | F-FORM-004 | 제출 저장 · 열람 · 내보내기 | 인접 | `base/models.py::FormPage`, `base/models.py::FormField` + (Wagtail 제공) | 29 | 0 |
 | F-FORM-005 | 문의 알림 메일 | 인접 | `base/models.py::FormPage` + (Wagtail 제공) | 29 | 0 |
-| F-API-001 | 페이지 목록 | 필수 | `api.py` + (Wagtail 제공) | 0 | 0 |
-| F-API-002 | 페이지 상세 | 필수 | `api.py` + (Wagtail 제공) | 0 | 0 |
+| F-API-001 | 페이지 목록 | 필수 | `api.py` + (Wagtail 제공) | 0 | 5 |
+| F-API-002 | 페이지 상세 | 필수 | `api.py` + (Wagtail 제공) | 0 | 7 |
 | F-API-003 | 거르기 · 정렬 · 쪽 나눔 | 인접 | `api.py` + (Wagtail 제공) | 0 | 0 |
 | F-API-004 | 경로로 찾기 | 인접 | `api.py` + (Wagtail 제공) | 0 | 0 |
 | F-API-005 | 파라미터 검증과 오류 응답 | 인접 | `api.py` + (Wagtail 제공) | 0 | 0 |
@@ -62,8 +62,8 @@
 | F-API-007 | 노출 범위 | 인접 | `api.py` + (Wagtail 제공) | 0 | 0 |
 | F-API-008 | 이미지 목록 · 상세 | 밖 | `api.py` + (Wagtail 제공) | 0 | 0 |
 | F-API-009 | 문서 목록 | 밖 | `api.py` + (Wagtail 제공) | 0 | 0 |
-| F-DATA-001 | 페이지 보존 | 필수 | `base/models.py`, `blog/models.py`, `breads/models.py`, `locations/models.py` | 44 | 0 |
-| F-DATA-002 | 이미지 보존 | 필수 | (Wagtail 제공) | 0 | 0 |
+| F-DATA-001 | 페이지 보존 | 필수 | `base/models.py`, `blog/models.py`, `breads/models.py`, `locations/models.py` | 44 | 6 |
+| F-DATA-002 | 이미지 보존 | 필수 | (Wagtail 제공) | 0 | 4 |
 | F-DATA-003 | 부속 데이터와 관계 보존 | 인접 | `base/models.py`, `blog/models.py`, `breads/models.py`, `locations/models.py` | 44 | 0 |
 | F-DATA-004 | 초기 데이터 적재 명령 | 밖 | `base/management/commands/load_initial_data.py`, `base/fixtures/**` | 0 | 0 |
 | F-PAGE-001 | 홈 머리 구역 | 필수 | `base/models.py::HomePage`, `templates/base/home_page.html` | 26 | 0 |
@@ -261,7 +261,138 @@
 
 ## 4. 테스트 → 기능
 
-테스트가 아직 없다.
+| 테스트 | 기능 | 축 | 자리 | 상태 |
+|---|---|---|---|---|
+| T-API-001-FUNC-001 | F-API-001 | 정상 | `tests/api/test_pages.py::test_page_list_returns_published_pages` | active |
+| T-API-001-FUNC-002 | F-API-001 | 경계 | `tests/api/test_pages.py::test_page_list_returns_published_pages` | active |
+| T-API-001-FUNC-003 | F-API-001 | 상태 | `tests/api/test_pages.py::test_page_list_returns_published_pages` | active |
+| T-API-001-FUNC-004 | F-API-001 | 정상 | `tests/api/test_pages.py::test_page_list_item_has_names_and_values` | active |
+| T-API-001-REG-001 | F-API-001 | 정상 | `tests/api/test_pages.py::test_page_list_matches_baseline` | active |
+| T-API-002-FUNC-001 | F-API-002 | 경계 | `tests/api/test_pages.py::test_page_detail_names_its_parent` | active |
+| T-API-002-FUNC-002 | F-API-002 | 정상 | `tests/api/test_pages.py::test_page_detail_names_its_parent` | active |
+| T-API-002-FUNC-003 | F-API-002 | 비정상 | `tests/api/test_pages.py::test_page_detail_rejects_unknown_ids` | active |
+| T-API-002-FUNC-004 | F-API-002 | 비정상 | `tests/api/test_pages.py::test_page_detail_rejects_unknown_ids` | active |
+| T-API-002-FUNC-005 | F-API-002 | 비정상 | `tests/api/test_pages.py::test_page_detail_rejects_unknown_ids` | active |
+| T-API-002-FUNC-006 | F-API-002 | 경계 | `tests/api/test_pages.py::test_page_detail_without_slash_redirects` | active |
+| T-API-002-REG-001 | F-API-002 | 정상 | `tests/api/test_pages.py::test_page_details_match_baseline` | active |
+| T-BLOG-001-FUNC-001 | F-BLOG-001 | 정상 | `tests/blog/test_list.py::test_blog_list_is_newest_first` | active |
+| T-BLOG-001-FUNC-002 | F-BLOG-001 | 비정상 | `tests/blog/test_list.py::test_blog_list_is_newest_first` | active |
+| T-BLOG-001-FUNC-003 | F-BLOG-001 | 상태 | `tests/blog/test_list.py::test_blog_list_is_newest_first` | active |
+| T-BLOG-001-FUNC-004 | F-BLOG-001 | 누락 | `tests/blog/test_list.py::test_blog_list_is_newest_first` | active |
+| T-BLOG-001-FUNC-005 | F-BLOG-001 | 정상 | `tests/blog/test_list.py::test_blog_card_shows_date_and_authors` | active |
+| T-BLOG-001-FUNC-006 | F-BLOG-001 | 정상 | `tests/blog/test_list.py::test_blog_card_shows_date_and_authors` | active |
+| T-BLOG-001-FUNC-007 | F-BLOG-001 | 누락 | `tests/blog/test_list.py::test_blog_card_shows_date_and_authors` | active |
+| T-BLOG-001-FUNC-008 | F-BLOG-001 | 경계 | `tests/blog/test_list.py::test_same_day_posts_sit_together` | active |
+| T-BLOG-001-FUNC-009 | F-BLOG-001 | 상태 | `tests/blog/test_list.py::test_blog_list_without_posts_says_so` | active |
+| T-BLOG-001-REG-001 | F-BLOG-001 | 정상 | `tests/blog/test_list.py::test_blog_cards_match_baseline` | active |
+| T-BLOG-002-FUNC-001 | F-BLOG-002 | 정상 | `tests/blog/test_tags.py::test_tag_list_shows_tags_in_use` | active |
+| T-BLOG-002-FUNC-002 | F-BLOG-002 | 상태 | `tests/blog/test_tags.py::test_tag_list_shows_tags_in_use` | active |
+| T-BLOG-003-FUNC-001 | F-BLOG-003 | 정상 | `tests/blog/test_tags.py::test_tag_page_shows_only_tagged_posts` | active |
+| T-BLOG-003-FUNC-002 | F-BLOG-003 | 정상 | `tests/blog/test_tags.py::test_tag_page_shows_only_tagged_posts` | active |
+| T-BLOG-003-FUNC-003 | F-BLOG-003 | 정상 | `tests/blog/test_tags.py::test_tag_page_shows_only_tagged_posts` | active |
+| T-BLOG-003-FUNC-004 | F-BLOG-003 | 경계 | `tests/blog/test_tags.py::test_tag_page_shows_only_tagged_posts` | active |
+| T-BLOG-003-FUNC-005 | F-BLOG-003 | 경계 | `tests/blog/test_tags.py::test_tag_page_shows_only_tagged_posts` | active |
+| T-BLOG-003-FUNC-006 | F-BLOG-003 | 경계 | `tests/blog/test_tags.py::test_tag_page_shows_only_tagged_posts` | active |
+| T-BLOG-003-FUNC-007 | F-BLOG-003 | 경계 | `tests/blog/test_tags.py::test_tag_page_shows_only_tagged_posts` | active |
+| T-BLOG-003-FUNC-008 | F-BLOG-003 | 경계 | `tests/blog/test_tags.py::test_tag_page_shows_only_tagged_posts` | active |
+| T-BLOG-003-FUNC-009 | F-BLOG-003 | 상태 | `tests/blog/test_tags.py::test_tag_page_shows_only_tagged_posts` | active |
+| T-BLOG-003-FUNC-010 | F-BLOG-003 | 상태 | `tests/blog/test_tags.py::test_tag_page_shows_only_tagged_posts` | active |
+| T-BLOG-003-FUNC-011 | F-BLOG-003 | 상태 | `tests/blog/test_tags.py::test_tag_page_without_posts_says_so` | active |
+| T-BREAD-001-FUNC-001 | F-BREAD-001 | 정상 | `tests/bread/test_list.py::test_bread_list_is_newest_first` | active |
+| T-BREAD-001-FUNC-002 | F-BREAD-001 | 상태 | `tests/bread/test_list.py::test_bread_list_is_newest_first` | active |
+| T-BREAD-001-FUNC-003 | F-BREAD-001 | 정상 | `tests/bread/test_list.py::test_bread_item_shows_origin_and_type` | active |
+| T-BREAD-001-FUNC-004 | F-BREAD-001 | 정상 | `tests/bread/test_list.py::test_bread_item_shows_origin_and_type` | active |
+| T-BREAD-001-FUNC-005 | F-BREAD-001 | 누락 | `tests/bread/test_list.py::test_bread_item_shows_origin_and_type` | active |
+| T-BREAD-001-FUNC-006 | F-BREAD-001 | 상태 | `tests/bread/test_list.py::test_bread_item_shows_origin_and_type` | active |
+| T-BREAD-001-REG-001 | F-BREAD-001 | 정상 | `tests/bread/test_list.py::test_bread_items_match_baseline` | active |
+| T-BREAD-002-FUNC-001 | F-BREAD-002 | 정상 | `tests/bread/test_detail.py::test_bread_detail_shows_origin_and_type` | active |
+| T-BREAD-002-FUNC-002 | F-BREAD-002 | 정상 | `tests/bread/test_detail.py::test_bread_detail_shows_origin_and_type` | active |
+| T-BREAD-002-FUNC-003 | F-BREAD-002 | 정상 | `tests/bread/test_detail.py::test_bread_detail_shows_origin_and_type` | active |
+| T-BREAD-002-FUNC-004 | F-BREAD-002 | 정상 | `tests/bread/test_detail.py::test_bread_detail_shows_origin_and_type` | active |
+| T-BREAD-002-FUNC-005 | F-BREAD-002 | 정상 | `tests/bread/test_detail.py::test_bread_detail_shows_origin_and_type` | active |
+| T-BREAD-002-FUNC-006 | F-BREAD-002 | 정상 | `tests/bread/test_detail.py::test_bread_detail_shows_origin_and_type` | active |
+| T-BREAD-002-FUNC-007 | F-BREAD-002 | 정상 | `tests/bread/test_detail.py::test_bread_detail_shows_origin_and_type` | active |
+| T-BREAD-002-FUNC-008 | F-BREAD-002 | 정상 | `tests/bread/test_detail.py::test_bread_detail_shows_origin_and_type` | active |
+| T-BREAD-002-FUNC-009 | F-BREAD-002 | 정상 | `tests/bread/test_detail.py::test_bread_detail_shows_origin_and_type` | active |
+| T-BREAD-002-FUNC-010 | F-BREAD-002 | 정상 | `tests/bread/test_detail.py::test_bread_detail_shows_origin_and_type` | active |
+| T-BREAD-002-FUNC-011 | F-BREAD-002 | 정상 | `tests/bread/test_detail.py::test_bread_detail_shows_origin_and_type` | active |
+| T-BREAD-002-FUNC-012 | F-BREAD-002 | 누락 | `tests/bread/test_detail.py::test_bread_detail_shows_origin_and_type` | active |
+| T-BREAD-002-FUNC-013 | F-BREAD-002 | 상태 | `tests/bread/test_detail.py::test_bread_detail_lists_ingredients` | active |
+| T-BREAD-002-FUNC-014 | F-BREAD-002 | 상태 | `tests/bread/test_detail.py::test_unpublished_bread_is_not_served` | active |
+| T-DATA-001-FUNC-001 | F-DATA-001 | 정상 | `tests/data/test_preserved.py::test_page_counts_by_type` | active |
+| T-DATA-001-FUNC-002 | F-DATA-001 | 정상 | `tests/data/test_preserved.py::test_page_tree_is_consistent` | active |
+| T-DATA-001-FUNC-003 | F-DATA-001 | 비정상 | `tests/data/test_preserved.py::test_differences_from_baseline_are_reported` | active |
+| T-DATA-001-FUNC-004 | F-DATA-001 | 누락 | `tests/data/test_preserved.py::test_differences_from_baseline_are_reported` | active |
+| T-DATA-001-REG-001 | F-DATA-001 | 정상 | `tests/data/test_preserved.py::test_stored_data_matches_baseline` | active |
+| T-DATA-001-REG-002 | F-DATA-001 | 상태 | `tests/data/test_preserved.py::test_stored_data_matches_baseline` | active |
+| T-DATA-002-FUNC-001 | F-DATA-002 | 정상 | `tests/data/test_preserved.py::test_image_counts_by_collection` | active |
+| T-DATA-002-FUNC-002 | F-DATA-002 | 누락 | `tests/data/test_preserved.py::test_differences_from_baseline_are_reported` | active |
+| T-DATA-002-REG-001 | F-DATA-002 | 정상 | `tests/data/test_preserved.py::test_stored_data_matches_baseline` | active |
+| T-DATA-002-REG-002 | F-DATA-002 | 상태 | `tests/data/test_preserved.py::test_stored_data_matches_baseline` | active |
+| T-FORM-001-FUNC-001 | F-FORM-001 | 정상 | `tests/form/test_contact.py::test_contact_screen_shows_the_form` | active |
+| T-FORM-001-FUNC-002 | F-FORM-001 | 비정상 | `tests/form/test_contact.py::test_contact_screen_shows_the_form` | active |
+| T-FORM-002-FUNC-001 | F-FORM-002 | 정상 | `tests/form/test_contact.py::test_valid_contact_shows_thanks` | active |
+| T-FORM-002-FUNC-002 | F-FORM-002 | 경계 | `tests/form/test_contact.py::test_valid_contact_shows_thanks` | active |
+| T-FORM-002-FUNC-003 | F-FORM-002 | 정상 | `tests/form/test_contact.py::test_valid_contact_shows_thanks` | active |
+| T-FORM-002-FUNC-004 | F-FORM-002 | 정상 | `tests/form/test_contact.py::test_valid_contact_shows_thanks` | active |
+| T-FORM-002-FUNC-005 | F-FORM-002 | 경계 | `tests/form/test_contact.py::test_valid_contact_shows_thanks` | active |
+| T-LOC-002-FUNC-001 | F-LOC-002 | 정상 | `tests/loc/test_hours.py::test_location_shows_opening_hours` | active |
+| T-LOC-002-FUNC-002 | F-LOC-002 | 정상 | `tests/loc/test_hours.py::test_location_shows_opening_hours` | active |
+| T-LOC-002-FUNC-003 | F-LOC-002 | 정상 | `tests/loc/test_hours.py::test_location_shows_opening_hours` | active |
+| T-LOC-002-FUNC-004 | F-LOC-002 | 정상 | `tests/loc/test_hours.py::test_location_shows_opening_hours` | active |
+| T-LOC-002-FUNC-005 | F-LOC-002 | 정상 | `tests/loc/test_hours.py::test_location_shows_opening_hours` | active |
+| T-LOC-002-FUNC-006 | F-LOC-002 | 경계 | `tests/loc/test_hours.py::test_location_shows_opening_hours` | active |
+| T-LOC-002-FUNC-007 | F-LOC-002 | 누락 | `tests/loc/test_hours.py::test_location_shows_opening_hours` | active |
+| T-LOC-003-FUNC-001 | F-LOC-003 | 직전 | `tests/loc/test_open_state.py::test_location_says_open_or_closed` | active |
+| T-LOC-003-FUNC-002 | F-LOC-003 | 경계 | `tests/loc/test_open_state.py::test_location_says_open_or_closed` | active |
+| T-LOC-003-FUNC-003 | F-LOC-003 | 정상 | `tests/loc/test_open_state.py::test_location_says_open_or_closed` | active |
+| T-LOC-003-FUNC-004 | F-LOC-003 | 경계 | `tests/loc/test_open_state.py::test_location_says_open_or_closed` | active |
+| T-LOC-003-FUNC-005 | F-LOC-003 | 직후 | `tests/loc/test_open_state.py::test_location_says_open_or_closed` | active |
+| T-LOC-003-FUNC-006 | F-LOC-003 | 상태 | `tests/loc/test_open_state.py::test_location_says_open_or_closed` | active |
+| T-LOC-003-FUNC-007 | F-LOC-003 | 직전 | `tests/loc/test_open_state.py::test_location_says_open_or_closed` | active |
+| T-LOC-003-FUNC-008 | F-LOC-003 | 경계 | `tests/loc/test_open_state.py::test_location_says_open_or_closed` | active |
+| T-LOC-003-FUNC-009 | F-LOC-003 | 누락 | `tests/loc/test_open_state.py::test_location_says_open_or_closed` | active |
+| T-NAV-001-FUNC-001 | F-NAV-001 | 정상 | `tests/nav/test_menu.py::test_menu_shows_sections_in_order` | active |
+| T-NAV-001-FUNC-002 | F-NAV-001 | 정상 | `tests/nav/test_menu.py::test_menu_shows_sections_in_order` | active |
+| T-NAV-001-FUNC-003 | F-NAV-001 | 정상 | `tests/nav/test_menu.py::test_menu_shows_sections_in_order` | active |
+| T-NAV-001-FUNC-004 | F-NAV-001 | 정상 | `tests/nav/test_menu.py::test_menu_shows_sections_in_order` | active |
+| T-NAV-001-FUNC-005 | F-NAV-001 | 상태 | `tests/nav/test_menu.py::test_menu_shows_sections_in_order` | active |
+| T-NAV-001-FUNC-006 | F-NAV-001 | 상태 | `tests/nav/test_menu.py::test_menu_shows_sections_in_order` | active |
+| T-NAV-001-FUNC-007 | F-NAV-001 | 정상 | `tests/nav/test_menu.py::test_logo_links_home` | active |
+| T-NAV-001-FUNC-008 | F-NAV-001 | 상태 | `tests/nav/test_menu.py::test_menu_shows_sections_in_order` | active |
+| T-NAV-002-FUNC-001 | F-NAV-002 | 정상 | `tests/nav/test_reach.py::test_screen_opens_with_its_heading` | active |
+| T-NAV-002-FUNC-002 | F-NAV-002 | 정상 | `tests/nav/test_reach.py::test_screen_opens_with_its_heading` | active |
+| T-NAV-002-FUNC-003 | F-NAV-002 | 정상 | `tests/nav/test_reach.py::test_screen_opens_with_its_heading` | active |
+| T-NAV-002-FUNC-004 | F-NAV-002 | 정상 | `tests/nav/test_reach.py::test_screen_opens_with_its_heading` | active |
+| T-NAV-002-FUNC-005 | F-NAV-002 | 정상 | `tests/nav/test_reach.py::test_screen_opens_with_its_heading` | active |
+| T-NAV-002-FUNC-006 | F-NAV-002 | 정상 | `tests/nav/test_reach.py::test_screen_opens_with_its_heading` | active |
+| T-NAV-002-FUNC-007 | F-NAV-002 | 정상 | `tests/nav/test_reach.py::test_screen_opens_with_its_heading` | active |
+| T-NAV-002-FUNC-008 | F-NAV-002 | 정상 | `tests/nav/test_reach.py::test_screen_opens_with_its_heading` | active |
+| T-NAV-002-FUNC-009 | F-NAV-002 | 정상 | `tests/nav/test_reach.py::test_screen_opens_with_its_heading` | active |
+| T-NAV-002-FUNC-010 | F-NAV-002 | 정상 | `tests/nav/test_reach.py::test_screen_opens_with_its_heading` | active |
+| T-NAV-002-FUNC-011 | F-NAV-002 | 비정상 | `tests/nav/test_reach.py::test_unknown_path_is_not_found` | active |
+| T-NAV-002-FUNC-012 | F-NAV-002 | 비정상 | `tests/nav/test_reach.py::test_unknown_path_is_not_found` | active |
+| T-NAV-002-FUNC-013 | F-NAV-002 | 비정상 | `tests/nav/test_reach.py::test_unknown_path_is_not_found` | active |
+| T-NAV-002-FUNC-014 | F-NAV-002 | 비정상 | `tests/nav/test_reach.py::test_unknown_path_is_not_found` | active |
+| T-NAV-002-REG-001 | F-NAV-002 | 정상 | `tests/nav/test_reach.py::test_every_screen_is_reachable_from_home` | active |
+| T-NAV-003-FUNC-001 | F-NAV-003 | 정상 | `tests/nav/test_toggle.py::test_toggle_button_points_at_menu` | active |
+| T-SEARCH-002-FUNC-001 | F-SEARCH-002 | 정상 | `tests/search/test_results.py::test_search_finds_matching_pages` | active |
+| T-SEARCH-002-FUNC-002 | F-SEARCH-002 | 정상 | `tests/search/test_results.py::test_search_finds_matching_pages` | active |
+| T-SEARCH-002-FUNC-003 | F-SEARCH-002 | 정상 | `tests/search/test_results.py::test_search_finds_matching_pages` | active |
+| T-SEARCH-002-FUNC-004 | F-SEARCH-002 | 정상 | `tests/search/test_results.py::test_search_finds_matching_pages` | active |
+| T-SEARCH-002-FUNC-005 | F-SEARCH-002 | 정상 | `tests/search/test_results.py::test_search_finds_matching_pages` | active |
+| T-SEARCH-002-FUNC-006 | F-SEARCH-002 | 정상 | `tests/search/test_results.py::test_search_finds_matching_pages` | active |
+| T-SEARCH-002-FUNC-007 | F-SEARCH-002 | 정상 | `tests/search/test_results.py::test_search_finds_matching_pages` | active |
+| T-SEARCH-002-FUNC-008 | F-SEARCH-002 | 정상 | `tests/search/test_results.py::test_search_finds_matching_pages` | active |
+| T-SEARCH-002-FUNC-009 | F-SEARCH-002, F-SEARCH-003 | 정상 | `tests/search/test_results.py::test_search_finds_matching_pages` | active |
+| T-SEARCH-002-FUNC-010 | F-SEARCH-002 | 상태 | `tests/search/test_results.py::test_unpublished_page_is_not_in_results` | active |
+| T-SEARCH-003-FUNC-001 | F-SEARCH-003 | 비정상 | `tests/search/test_results.py::test_terms_outside_the_index_find_nothing` | active |
+| T-SEARCH-003-FUNC-002 | F-SEARCH-003 | 비정상 | `tests/search/test_results.py::test_terms_outside_the_index_find_nothing` | active |
+| T-SEARCH-003-FUNC-003 | F-SEARCH-003 | 비정상 | `tests/search/test_results.py::test_terms_outside_the_index_find_nothing` | active |
+| T-SEARCH-003-FUNC-004 | F-SEARCH-003 | 경계 | `tests/search/test_results.py::test_terms_outside_the_index_find_nothing` | active |
+| T-SEARCH-003-FUNC-005 | F-SEARCH-003 | 경계 | `tests/search/test_results.py::test_terms_outside_the_index_find_nothing` | active |
+| T-SEARCH-003-FUNC-006 | F-SEARCH-003 | 비정상 | `tests/search/test_results.py::test_other_page_types_are_not_searched` | active |
+| T-SEARCH-003-FUNC-007 | F-SEARCH-003 | 비정상 | `tests/search/test_results.py::test_other_page_types_are_not_searched` | active |
 
 ## 5. 파일 규칙
 
@@ -312,5 +443,5 @@
 
 | 항목 | 수 | 내용 |
 |---|---|---|
-| 테스트 없는 기능 | 85 | ADMIN 001 · 002 · 003 · 004 · 005 · 006 · 007 · 008 · 009 / API 001 · 002 · 003 · 004 · 005 · 006 · 007 · 008 · 009 / AUTH 001 · 002 · 003 · 004 · 005 · 006 · 007 · 008 · 009 · 010 · 011 · 012 · 013 · 014 / BLOG 001 · 002 · 003 · 004 · 005 / BREAD 001 · 002 · 003 / DATA 001 · 002 · 003 · 004 / FORM 001 · 002 · 003 · 004 · 005 / LOC 001 · 002 · 003 · 004 · 005 / NAV 001 · 002 · 003 · 004 · 005 · 006 · 007 / PAGE 001 · 002 · 003 · 004 · 005 · 006 / SEARCH 001 · 002 · 003 · 004 · 005 · 006 · 007 / SITE 001 · 002 · 003 · 004 · 005 · 006 · 007 · 008 · 009 · 010 · 011 |
+| 테스트 없는 기능 | 67 | ADMIN 001 · 002 · 003 · 004 · 005 · 006 · 007 · 008 · 009 / API 003 · 004 · 005 · 006 · 007 · 008 · 009 / AUTH 001 · 002 · 003 · 004 · 005 · 006 · 007 · 008 · 009 · 010 · 011 · 012 · 013 · 014 / BLOG 004 · 005 / BREAD 003 / DATA 003 · 004 / FORM 003 · 004 · 005 / LOC 001 · 004 · 005 / NAV 004 · 005 · 006 · 007 / PAGE 001 · 002 · 003 · 004 · 005 · 006 / SEARCH 001 · 004 · 005 · 006 · 007 / SITE 001 · 002 · 003 · 004 · 005 · 006 · 007 · 008 · 009 · 010 · 011 |
 | 기능에 걸리지 않은 소스 | 0 | — |

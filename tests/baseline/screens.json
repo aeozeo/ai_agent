@@ -1,0 +1,267 @@
+{
+ "blog_cards": [
+  {
+   "footer": "March 21, 2019 by Lightnin' Hopkins",
+   "intro": "Nordic bread culture has existed in Denmark, Finland, Norway, and Sweden from prehistoric time through …",
+   "title": "The Great Icelandic Baking Show"
+  },
+  {
+   "footer": "Feb. 24, 2019 by Olivia Ava",
+   "intro": "A Boston cream pie is a yellow butter cake that is filled with custard or …",
+   "title": "Desserts with Benefits"
+  },
+  {
+   "footer": "Feb. 14, 2019 by Olivia Ava",
+   "intro": "Baking is a method of cooking food that uses prolonged dry heat, normally in an …",
+   "title": "Bread and Circuses"
+  },
+  {
+   "footer": "Feb. 8, 2019 by Lightnin' Hopkins, Roberta Johnson",
+   "intro": "During the early years of European settlement of the Americas, settlers and some groups of …",
+   "title": "The Joy of (Baking) Soda"
+  },
+  {
+   "footer": "Feb. 2, 2019 by Roberta Johnson, Lightnin' Hopkins",
+   "intro": "Sandwich bread (also referred to as sandwich loaf) is bread that is prepared specifically to …",
+   "title": "The Greatest Thing Since Sliced Bread"
+  },
+  {
+   "footer": "Jan. 12, 2019 by Roberta Johnson",
+   "intro": "Yeasts, with their single-celled growth habit, can be contrasted with molds, which grow hyphae. Fungal …",
+   "title": "Tracking Wild Yeast"
+  }
+ ],
+ "bread_items": [
+  {
+   "meta": [
+    "Origin Afghanistan",
+    "Type Flatbread"
+   ],
+   "title": "Bolani"
+  },
+  {
+   "meta": [
+    "Origin Scandinavia",
+    "Type Rye bread"
+   ],
+   "title": "Black bread"
+  },
+  {
+   "meta": [
+    "Origin India Pakistan",
+    "Type Unleavened Flatbread"
+   ],
+   "title": "Bhakri"
+  },
+  {
+   "meta": [
+    "Origin Libya",
+    "Type Unleavened bread"
+   ],
+   "title": "Bazin"
+  },
+  {
+   "meta": [
+    "Origin Jamaica",
+    "Type Flatbread"
+   ],
+   "title": "Bammy"
+  },
+  {
+   "meta": [
+    "Origin France",
+    "Type Yeast bread"
+   ],
+   "title": "Baguette"
+  },
+  {
+   "meta": [
+    "Origin Polish/Ashkenazi Jewish",
+    "Type Yeast bread"
+   ],
+   "title": "Bagel"
+  },
+  {
+   "meta": [
+    "Origin South America (Northern)",
+    "Type Cornbread"
+   ],
+   "title": "Arepa"
+  },
+  {
+   "meta": [
+    "Origin India (Kerala) Sri Lanka",
+    "Type Varies widely"
+   ],
+   "title": "Appam"
+  },
+  {
+   "meta": [
+    "Origin Japan",
+    "Type Sweet bun"
+   ],
+   "title": "Anpan"
+  },
+  {
+   "meta": [
+    "Origin United States (New England)",
+    "Type Yeast bread"
+   ],
+   "title": "Anadama"
+  }
+ ],
+ "reach": {
+  "/": [
+   0,
+   200
+  ],
+  "/about/": [
+   1,
+   200
+  ],
+  "/blog/": [
+   1,
+   200
+  ],
+  "/blog/bread-circuses/": [
+   1,
+   200
+  ],
+  "/blog/desserts-benefits/": [
+   1,
+   200
+  ],
+  "/blog/icelandic-baking/": [
+   1,
+   200
+  ],
+  "/blog/joy-baking-soda/": [
+   1,
+   200
+  ],
+  "/blog/sliced-bread/": [
+   1,
+   200
+  ],
+  "/blog/tags/baking/": [
+   2,
+   200
+  ],
+  "/blog/tags/dessert/": [
+   2,
+   200
+  ],
+  "/blog/tags/fermentation/": [
+   2,
+   200
+  ],
+  "/blog/tags/fire/": [
+   2,
+   200
+  ],
+  "/blog/tags/grain/": [
+   2,
+   200
+  ],
+  "/blog/tags/sandwich/": [
+   2,
+   200
+  ],
+  "/blog/tags/soda/": [
+   2,
+   200
+  ],
+  "/blog/tags/yeast/": [
+   2,
+   200
+  ],
+  "/blog/wild-yeast/": [
+   1,
+   200
+  ],
+  "/breads/": [
+   1,
+   200
+  ],
+  "/breads/anadama-bread/": [
+   1,
+   200
+  ],
+  "/breads/anpan/": [
+   1,
+   200
+  ],
+  "/breads/appam-hoppers/": [
+   1,
+   200
+  ],
+  "/breads/arepa/": [
+   1,
+   200
+  ],
+  "/breads/bagel/": [
+   2,
+   200
+  ],
+  "/breads/baguette-french-stick-french-bread/": [
+   2,
+   200
+  ],
+  "/breads/bammy/": [
+   2,
+   200
+  ],
+  "/breads/bazin/": [
+   2,
+   200
+  ],
+  "/breads/bhakri/": [
+   2,
+   200
+  ],
+  "/breads/black-bread/": [
+   2,
+   200
+  ],
+  "/breads/bolani/": [
+   2,
+   200
+  ],
+  "/contact-us/": [
+   1,
+   200
+  ],
+  "/gallery/": [
+   1,
+   200
+  ],
+  "/locations/": [
+   1,
+   200
+  ],
+  "/locations/akranes/": [
+   2,
+   200
+  ],
+  "/locations/hofn/": [
+   2,
+   200
+  ],
+  "/locations/london/": [
+   1,
+   200
+  ],
+  "/locations/new-york/": [
+   1,
+   200
+  ],
+  "/locations/reykjavik/": [
+   1,
+   200
+  ],
+  "/locations/wellington/": [
+   2,
+   200
+  ]
+ }
+}

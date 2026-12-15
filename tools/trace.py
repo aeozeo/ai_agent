@@ -367,14 +367,90 @@ class Trace:
                         if f not in self.features:
                             self.problem("위반", "끊어진-참조", "%s 의 also 가 가리키는 %s 가 체크리스트에 없다" % (tid, f))
                     tests.append({"tid": tid, "file": path, "func": fn.name, "kind": kind, "retired": retired,
-                                  "features": sorted(set(feats + also)), "node": "%s::%s[%s]" % (path, fn.name, tid)})
+                                  "features": sorted({"F-%s-%s" % (m.group(1), m.group(2))} | set(also)),
+                                  "node": "%s::%s[%s]" % (path, fn.name, tid)})
         return tests
 
     def tests_for(self, fid):
         return [t for t in self.tests if fid in t["features"] and not t["retired"]]
 
+    # ---------- 테스트 구축 기준(specs/TEST_STANDARDS.md 8.1절)의 정적 검사 ----------
+    def lint_tests(self):
+        """H-05 ~ H-11 가운데 테스트 코드를 읽어서 잡을 수 있는 것."""
+        allowed = set(sys.stdlib_module_names) | {"pytest", "tests"}
+        writes = {"save", "delete", "create", "get_or_create", "bulk_create", "add_child", "save_revision", "publish"}
+        banned_imports = {"random", "socket", "requests", "urllib.request", "http.client"}
+        banned_calls = {"time.sleep", "pytest.skip", "pytest.xfail", "datetime.now", "datetime.datetime.now",
+                        "date.today", "datetime.date.today", "time.time"}
+        bodies, fixtures, factories = {}, {}, {}
+
+        def is_fixture(deco):
+            return ast.unparse(deco.func if isinstance(deco, ast.Call) else deco).endswith("pytest.fixture")
+
+        for path in self.files:
+            name = path.rsplit("/", 1)[-1]
+            if not path.startswith(TESTS) or not name.endswith(".py"):
+                continue
+            try:
+                tree = ast.parse(self.read(path))
+            except SyntaxError:
+                continue  # 구문 오류는 _load_tests 가 보고한다
+            is_test, is_conftest = bool(re.match(r"test_.*\.py$", name)), name == "conftest.py"
+            if TESTS + "support/factories/" in path:
+                for cls in [n for n in ast.walk(tree) if isinstance(n, ast.ClassDef) and n.name == "Meta"]:
+                    for a in [n for n in cls.body if isinstance(n, ast.Assign) and isinstance(n.value, ast.Constant)]:
+                        if any(isinstance(t, ast.Name) and t.id == "model" for t in a.targets):
+                            factories.setdefault(a.value.value, []).append("%s:%d" % (path, cls.lineno))
+            if not (is_test or is_conftest):
+                continue
+            for node in ast.walk(tree):
+                where = "%s:%d" % (path, getattr(node, "lineno", 0))
+                if isinstance(node, (ast.Import, ast.ImportFrom)):
+                    mods = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module or ""]
+                    for mod in mods:
+                        if is_test and mod.split(".")[0] not in allowed:
+                            self.problem("위반", "표준-위반", "H-05 %s 가 %s 를 직접 import 한다 — tests.support 를 거친다" % (where, mod))
+                        if mod in banned_imports:
+                            self.problem("위반", "표준-위반", "H-11 %s 가 %s 를 쓴다(난수 · 네트워크 금지)" % (where, mod))
+                elif isinstance(node, ast.FunctionDef):
+                    for deco in node.decorator_list:
+                        text = ast.unparse(deco)
+                        if is_fixture(deco):
+                            if is_test:
+                                self.problem("위반", "표준-위반", "H-06 %s 의 Fixture %s 는 conftest.py 에 둔다" % (where, node.name))
+                            else:
+                                fixtures.setdefault(node.name, []).append(where)
+                            if re.search(r"scope\s*=\s*[\"'](module|class)[\"']", text):
+                                self.problem("위반", "표준-위반", "H-11 %s 의 Fixture %s 가 module · class 범위다" % (where, node.name))
+                        if re.search(r"mark\.(skip|skipif|xfail)\b", text):
+                            self.problem("위반", "표준-위반", "H-11 %s 가 %s 로 테스트를 건너뛰거나 실패를 허용한다" % (where, text.split("(")[0]))
+                        if is_test and "mark.parametrize" in text:
+                            self.problem("위반", "표준-위반", "H-10 %s 가 cases() 를 거치지 않고 parametrize 를 쓴다" % where)
+                    if is_test and node.name.startswith("test") and node in tree.body:
+                        bodies.setdefault(ast.dump(ast.Module(body=node.body, type_ignores=[])), []).append("%s::%s" % (path, node.name))
+                elif isinstance(node, ast.Call):
+                    called = ast.unparse(node.func)
+                    if called in banned_calls:
+                        self.problem("위반", "표준-위반", "H-11 %s 가 %s 를 부른다" % (where, called))
+                    if is_test and isinstance(node.func, ast.Attribute) and node.func.attr in writes:
+                        self.problem("위반", "표준-위반", "H-07 %s 가 모델을 직접 만들거나 고친다(.%s) — Factory · states 를 거친다" % (where, node.func.attr))
+                    if is_test and called == "Case":
+                        why = {k.arg: k.value for k in node.keywords}.get("why")
+                        if why is None or (isinstance(why, ast.Constant) and not why.value):
+                            self.problem("위반", "표준-위반", "H-10 %s 의 사례에 why(선정 근거)가 없다" % where)
+        for model, places in sorted(factories.items()):
+            if len(places) > 1:
+                self.problem("위반", "표준-위반", "H-08 모델 %s 를 만드는 Factory 가 둘 이상이다: %s" % (model, ", ".join(places)))
+        for name, places in sorted(fixtures.items()):
+            if len(places) > 1:
+                self.problem("위반", "표준-위반", "H-08 Fixture %s 가 두 곳에 있다: %s" % (name, ", ".join(places)))
+        for places in bodies.values():
+            if len(places) > 1:
+                self.problem("위반", "표준-위반", "H-09 본문이 같은 테스트 함수: %s — 하나로 합치고 사례 행으로 나눈다" % ", ".join(places))
+
     # ---------- 검증 ----------
     def validate(self):
+        self.lint_tests()
         for fid in self.features:
             m = FID.match(fid)
             if m and m.group(1) not in self.domains:

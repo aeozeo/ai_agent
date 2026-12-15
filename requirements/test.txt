@@ -1,0 +1,7 @@
+# 테스트 도구. 레거시 판(Django 4.0 · Python 3.10)과 목표 판(Django 6 · Python 3.12)에서 같은 버전으로 풀린다.
+# 설치: py ..\setup\kituv.py pip install -p .venv -r requirements\test.txt
+-r base.txt
+pytest==9.2.0
+pytest-django==4.14.0
+freezegun==1.5.5
+factory-boy==3.3.3
